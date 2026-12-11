@@ -14,7 +14,13 @@ Set these hosted environment values as secrets before use:
 - `OPENAI_API_KEY`
 - `OPENAI_IMAGE_MODEL` (optional; defaults to `gpt-image-2.5-flare`)
 
-Do not expose either API key in browser code, version control, or a local `.env` file. See `.env.example` for names only.
+For local development, copy `.env.example` to `.env.local` and fill in the keys, then run `npm run dev`. Environment files are ignored by Git. Never put keys in browser code or version control.
+
+## Deploy to Render
+
+Create a Node web service using this repository. Set the build command to `npm run build` and the start command to `npm start`. In the service's Environment settings, add `PIAPI_API_KEY` and `OPENAI_API_KEY` as secrets. Optionally set `OPENAI_IMAGE_MODEL` to `gpt-image-2.5-flare`. Render supplies `PORT` automatically.
+
+The web service is publicly reachable by default and does not include authentication or rate limiting. Protect it before sharing the URL if you need to control usage and API costs.
 
 ## Checks
 
